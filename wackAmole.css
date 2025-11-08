@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 700;
+}
+
+.score {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 15px;
+    font-size: 2rem;
+    box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+    font-weight: 700;
+}
+
+.btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    transition: transform 0.3s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.game {
+    width: 600px;
+    height: 400px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hole {
+    position: relative;
+    overflow: hidden;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><radialGradient id="h"><stop offset="0%25" stop-color="%23000"/><stop offset="100%25" stop-color="%23331a00"/></radialGradient></defs><ellipse cx="100" cy="70" rx="90" ry="42" fill="%23663d15"/><ellipse cx="100" cy="68" rx="85" ry="38" fill="url(%23h)"/></svg>') no-repeat center bottom;
+    background-size: 100% auto;
+}
+
+.mole {
+    position: absolute;
+    bottom: -120%;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="130" r="65" fill="%238B4513"/><ellipse cx="55" cy="95" rx="25" ry="32" fill="%238B4513"/><ellipse cx="145" cy="95" rx="25" ry="32" fill="%238B4513"/><circle cx="75" cy="115" r="16" fill="%23fff"/><circle cx="125" cy="115" r="16" fill="%23fff"/><circle cx="75" cy="117" r="9" fill="%23000"/><circle cx="125" cy="117" r="9" fill="%23000"/><ellipse cx="100" cy="140" rx="28" ry="23" fill="%23D2691E"/><circle cx="100" cy="150" r="9" fill="%23000"/></svg>') no-repeat center;
+    background-size: 80% auto;
+    transition: bottom 0.4s ease;
+    cursor: pointer;
+}
+
+.hole.up .mole {
+    bottom: 0;
+}
+
+.mole:hover {
+    transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+    .game {
+        width: 90vw;
+        height: 65vw;
+        grid-gap: 15px;
+        padding: 20px;
+    }
+    h1 { font-size: 2rem; }
+    .score { font-size: 1.8rem; }
+    .btn { font-size: 1.1rem; }
+}
